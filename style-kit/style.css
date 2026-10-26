@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   设计变量（Design Tokens）—— 全部语义化，暗色主题通过 .dark 类切换
+   ============================================================ */
+@layer base {
+  :root {
+    --canvas: 220 20% 98%;        /* 页面底色 */
+    --surface: 0 0% 100%;         /* 卡片/面板底色 */
+    --surface-muted: 220 14% 96%; /* 次级面板底色 */
+    --ink: 220 17% 14%;           /* 主文字 */
+    --muted: 218 15% 36%;         /* 次级文字 */
+    --line: 230 12% 91%;          /* 分割线/边框 */
+    --accent: 221 100% 54%;       /* 主强调色（品牌蓝） */
+    --accent-strong: 220 100% 63%;
+    --accent-soft: 215 100% 96%;
+    --info: 221 100% 54%;
+    --success: 134 100% 35%;
+    --warning: 29 100% 50%;
+    --danger: 0 90% 60%;
+    --shadow-card: 0 0 0 rgba(0, 0, 0, 0);
+    --shadow-pop: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark {
+    --canvas: 240 5% 10%;
+    --surface: 240 3% 14%;
+    --surface-muted: 240 2% 17%;
+    --ink: 220 14% 96%;
+    --muted: 218 9% 57%;
+    --line: 240 2% 20%;
+    --accent: 220 100% 62%;
+    --accent-strong: 220 100% 71%;
+    --accent-soft: 222 43% 20%;
+    --info: 220 100% 62%;
+    --success: 137 69% 45%;
+    --warning: 31 100% 59%;
+    --danger: 2 91% 67%;
+    --shadow-card: 0 0 0 rgba(0, 0, 0, 0);
+    --shadow-pop: 0 4px 10px rgba(0, 0, 0, 0.36);
+  }
+
+  * {
+    border-color: hsl(var(--line));
+  }
+
+  html {
+    background: hsl(var(--canvas));
+    color: hsl(var(--ink));
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background: hsl(var(--canvas));
+    color: hsl(var(--ink));
+    overflow-y: scroll;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.28);
+    color: hsl(var(--ink));
+  }
+
+  /* 无障碍焦点环 */
+  :where(a, button, [role="button"], summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
+  }
+
+  /* 轻量定制的滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: hsl(var(--surface-muted));
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: hsl(var(--surface-muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: hsl(var(--muted) / 0.55);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--accent) / 0.8);
+  }
+}
+
+/* ============================================================
+   通用组件类
+   ============================================================ */
+@layer components {
+  /* 主按钮：品牌蓝实底 */
+  .btn-normal {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-accent px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-strong disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* 次级按钮：灰底 hover 变品牌蓝 */
+  .btn-2 {
+    @apply bg-surface-muted text-xs leading-5 py-1 px-4 rounded-control whitespace-nowrap cursor-pointer text-muted transition-colors hover:bg-accent-soft hover:text-accent mx-1;
+  }
+
+  /* 卡片：细分割线 + 无阴影（亮色下几乎完全扁平） */
+  .surface-card {
+    @apply rounded-card border border-line bg-surface shadow-card;
+  }
+}
+
+/* ============================================================
+   移动端侧滑抽屉（导航、筛选面板通用）
+   ============================================================ */
+@keyframes right-to-left {
+  0% {
+    transform: translateX(120vw);
+  }
+
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes to-show {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes to-hidden {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 毛玻璃遮罩 */
+.modal-show {
+  background: rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: saturate(180%) blur(25px);
+  backdrop-filter: saturate(180%) blur(25px);
+}
+
+.animation-mobile-show {
+  animation-name: right-to-left;
+  animation-duration: 0.4s;
+}
+
+.animation-mobile-hidden {
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.3s ease-in-out;
+}
+
+.animation-mobile-bg-show {
+  animation-name: to-show;
+  animation-duration: 0.4s;
+}
+
+.animation-mobile-bg-hidden {
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0, 0, 0.2, 1) 0ms;
+}
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Markdown 内容排版（配合 @tailwindcss/typography 使用） */
+#markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 5rem;
+}
+
+.markdown-body ul {
+  list-style: disc;
+}
+
+.markdown-body ol {
+  list-style: decimal;
+}
+
+/* prose-code:* 工具类选择器会命中 pre > code，这里重置块级代码，保留行内代码样式 */
+.markdown-body pre code {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  color: var(--tw-prose-pre-code, #e5e7eb);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.dark .markdown-body {
+  color: hsl(var(--ink));
+}
+
+.dark .markdown-body a {
+  color: hsl(var(--info));
+}
+
+.dark .markdown-body pre {
+  background: hsl(var(--surface-muted));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

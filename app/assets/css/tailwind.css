@@ -250,6 +250,16 @@ svg {
   list-style: decimal;
 }
 
+/* prose-code:* 工具类选择器会命中 pre > code，这里重置块级代码，保留行内代码样式 */
+.markdown-body pre code {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  color: var(--tw-prose-pre-code, #e5e7eb);
+  font-size: 13px;
+  font-weight: 400;
+}
+
 .dark .markdown-body {
   color: hsl(var(--ink));
 }
